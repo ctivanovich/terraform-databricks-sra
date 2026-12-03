@@ -63,6 +63,18 @@ variable "hub_resource_suffix" {
   }
 }
 
+variable "hub_frontend_private_link_enabled" {
+  type        = bool
+  description = "(Optional) Enable front-end Private Link on the hub WEBAUTH workspace. Disables public network access when true."
+  default     = true
+}
+
+variable "hub_create_webauth_private_endpoint" {
+  type        = bool
+  description = "(Optional) Create the browser_authentication private endpoint on the hub WEBAUTH workspace for private SSO browser login."
+  default     = true
+}
+
 # ------------------------------------------------------------------
 # The below variables control what URLs workspaces can access on the internet. By default, no workspace can access the
 # internet at all. Note that this means that SAT will not work by default unless the required URLs are added (see below)
@@ -290,4 +302,25 @@ variable "catalog_storage_container_name" {
   type        = string
   default     = "unitycatalog"
   description = "Blob container name inside the Unity Catalog backing storage account (module catalog azurerm_storage_container)."
+}
+
+# ------------------------------------------------------------------
+# Optional test SQL Server (see sql_server.tf)
+variable "sql_server" {
+  type = object({
+    enabled                     = optional(bool, false)
+    server_name                 = optional(string, null)
+    admin_login                 = optional(string, "sqladmin")
+    database_name               = optional(string, "testdb")
+    sku_name                    = optional(string, "Basic")
+    max_size_gb                 = optional(number, 2)
+    load_sample_data            = optional(bool, true)
+    create_ncc_private_endpoint = optional(bool, true)
+    allowed_public_ip_ranges = optional(map(object({
+      start_ip_address = string
+      end_ip_address   = string
+    })), {})
+  })
+  default     = {}
+  description = "(Optional) Low-spec Azure SQL Server + Database for testing connectivity from the spoke workspace. Private-only unless allowed_public_ip_ranges is set. Basic SKU (5 DTU, 2 GB) by default; use e.g. GP_S_Gen5_1 for serverless with auto-pause."
 }

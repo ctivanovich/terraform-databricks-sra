@@ -54,6 +54,9 @@ module "webauth_workspace" {
     "databricks_workspace" = "WEBAUTH_DO_NOT_DELETE_${upper(var.location)}"
   }
 
+  is_frontend_private_link_enabled = var.hub_frontend_private_link_enabled
+  create_webauth_private_endpoint  = var.hub_create_webauth_private_endpoint
+
   # Account level settings
   # Note that these do not allow for supplying var.existing_... variables since the webauth workspace is only created when create_hub is true
   ncc_id            = module.hub[0].ncc_id
@@ -83,16 +86,16 @@ resource "databricks_disable_legacy_dbfs_setting" "webauth" {
   provider   = databricks.hub
 }
 
-resource "databricks_disable_legacy_access_setting" "webauth" {
-  count = var.create_hub ? 1 : 0
+# resource "databricks_disable_legacy_access_setting" "webauth" {
+#   count = var.create_hub ? 1 : 0
 
-  disable_legacy_access {
-    value = true
-  }
+#   disable_legacy_access {
+#     value = true
+#   }
 
-  depends_on = [module.webauth_workspace]
-  provider   = databricks.hub
-}
+#   depends_on = [module.webauth_workspace]
+#   provider   = databricks.hub
+# }
 
 module "hub_catalog" {
   source = "./modules/catalog"
