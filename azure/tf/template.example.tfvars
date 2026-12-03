@@ -10,6 +10,8 @@ workspace_vnet = {
   cidr = "10.0.4.0/22"
 }
 
+subscription_id = "ffffffff-ffff-ffff-ffff-ffffffffffff"
+
 # catalog_storage_container_name = "unitycatalog"
 
 # UC root storage account name is derived from resource_suffix (hyphens stripped) + a 16-char random suffix (see spoke.tf).
@@ -22,10 +24,23 @@ workspace_vnet = {
 
 # Optional: Enhanced security compliance
 # workspace_security_compliance = {
-#   compliance_security_profile_enabled   = true
-#   compliance_security_profile_standards = ["HIPAA"]
-#   enhanced_security_monitoring_enabled  = true
 #   automatic_cluster_update_enabled      = true
+#   compliance_security_profile_enabled   = true
+#   compliance_security_profile_standards = ["NONE"]
+#   enhanced_security_monitoring_enabled  = true
 # }
 
-subscription_id = "ffffffff-ffff-ffff-ffff-ffffffffffff"
+# Optional low-spec Azure SQL Server for testing (see sql_server.tf). Private-only by default.
+# sql_server = {
+#   enabled                     = true
+#   server_name                 = "<globally-unique-name>" # optional, defaults to sql-<resource_suffix>-<random>
+#   admin_login                 = "sqladmin"
+#   database_name               = "testdb"
+#   sku_name                    = "Basic"                  # or "GP_S_Gen5_1" for serverless with auto-pause
+#   max_size_gb                 = 2
+#   load_sample_data            = true                     # AdventureWorksLT sample data
+#   create_ncc_private_endpoint = true                     # private access from serverless compute
+#   allowed_public_ip_ranges = {                           # setting any range turns on public access
+#     my_laptop = { start_ip_address = "<your-public-ip>", end_ip_address = "<your-public-ip>" }
+#   }
+# }
